@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, preferences, XP, streak, and completed curriculum progress for LEXORA.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1"]
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "dailyGoalXp": {
+          "type": "integer"
+        },
+        "dailyXpEarned": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["en-US", "en-GB"]
+        },
+        "uiLanguage": {
+          "type": "string",
+          "enum": ["fa", "en"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "completedLessons": {
+          "type": "array"
+        },
+        "completedStories": {
+          "type": "array"
+        },
+        "masteredGrammar": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "level",
+        "xp",
+        "streakDays",
+        "lastActiveDate",
+        "dailyGoalXp",
+        "dailyXpEarned",
+        "accent",
+        "uiLanguage",
+        "theme",
+        "completedLessons",
+        "completedStories",
+        "masteredGrammar",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VocabProgress": {
+      "title": "VocabProgress",
+      "description": "Spaced-repetition flashcard progress and personal saved vocabulary entries.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "phonetic": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "meaningFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "exampleEn": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "exampleFa": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "level": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1"]
+        },
+        "mastery": {
+          "type": "integer"
+        },
+        "nextReviewAt": {
+          "type": "integer"
+        },
+        "reviewsCount": {
+          "type": "integer"
+        },
+        "isBookmarked": {
+          "type": "boolean"
+        },
+        "isCustom": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "word",
+        "phonetic",
+        "meaningFa",
+        "exampleEn",
+        "exampleFa",
+        "category",
+        "level",
+        "mastery",
+        "nextReviewAt",
+        "reviewsCount",
+        "isBookmarked",
+        "isCustom",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizSession": {
+      "title": "QuizSession",
+      "description": "Immutable record of a completed practice exercise or lesson session.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["quiz", "listening", "sentence", "speaking", "speed", "lesson"]
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "score": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "mode",
+        "topic",
+        "score",
+        "xpEarned",
+        "correctCount",
+        "totalQuestions",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile and cumulative curriculum progress owned strictly by userId."
+    },
+    "/users/{userId}/vocabProgress/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabProgress" },
+      "description": "Spaced-repetition flashcard review state and custom bookmarked words for userId."
+    },
+    "/users/{userId}/quizSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/QuizSession" },
+      "description": "Practice and lesson completion log entries for userId."
+    }
+  }
+}
